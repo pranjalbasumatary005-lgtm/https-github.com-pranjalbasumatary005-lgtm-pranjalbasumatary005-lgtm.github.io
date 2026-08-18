@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0f1923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Shillong Teer Result</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0f1923; --card: #1a2535; --accent: #f0a500; --accent2: #e63946; --green: #2ecc71; --text: #f0f4f8; --muted: #8899aa; --border: #2a3a4a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; min-height: 100vh; max-width: 480px; margin: 0 auto; overflow-x: hidden; }
+  .header { background: linear-gradient(135deg, #0f1923 0%, #1a2535 100%); padding: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 100; }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 40px; height: 40px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .header-title { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: 1px; line-height: 1.1; }
+  .header-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .live-badge { background: var(--accent2); color: white; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .date-bar { background: var(--card); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .date-text { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+  .date-text span { color: var(--accent); font-weight: 700; }
+  .tabs { display: flex; background: var(--card); border-bottom: 1px solid var(--border); }
+  .tab { flex: 1; padding: 12px; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; text-transform: uppercase; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .content { padding: 16px; }
+  .section { display: none; } .section.active { display: block; }
+  .result-card { background: var(--card); border-radius: 16px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border); }
+  .result-card-header { background: linear-gradient(135deg, var(--accent) 0%, #d4900a 100%); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .result-card-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; color: #0f1923; letter-spacing: 2px; }
+  .result-card-date { font-size: 12px; color: #0f1923; opacity: 0.7; font-weight: 600; }
+  .result-numbers { display: flex; padding: 20px 16px; gap: 16px; }
+  .result-box { flex: 1; background: var(--bg); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+  .result-label { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .result-number { font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 700; color: var(--accent); line-height: 1; text-shadow: 0 0 20px rgba(240,165,0,0.3); }
+  .result-round { font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+  .today-banner { background: linear-gradient(135deg, #1a3a2a 0%, #0f2a1a 100%); border: 1px solid var(--green); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .today-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; flex-shrink: 0; }
+  .today-text { font-size: 13px; color: var(--green); font-weight: 600; letter-spacing: 1px; }
+  .lucky-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
+  .lucky-num { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 4px; text-align: center; font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; color: var(--text); }
+  .lucky-num.hot { background: var(--accent); color: var(--bg); border-color: var(--accent); animation: glow 2s infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 8px rgba(240,165,0,0.4); } 50% { box-shadow: 0 0 16px rgba(240,165,0,0.8); } }
+  .section-card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .section-card-title { font-family: 'Oswald', sans-serif; font-size: 14px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .he-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .he-box { background: var(--bg); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+  .he-label { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+  .he-number { font-family: 'Oswald', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent2); }
+  .pred-card { background: linear-gradient(135deg, #1a2535 0%, #0f1923 100%); border: 1px solid var(--accent); border-radius: 16px; padding: 20px 16px; margin-bottom: 16px; text-align: center; }
+  .pred-title { font-family: 'Oswald', sans-serif; font-size: 14px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .pred-numbers { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pred-num { background: var(--accent); color: var(--bg); width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; }
+  .pred-disclaimer { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .history-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+  .history-row:last-child { border-bottom: none; }
+  .history-date { font-size: 12px; color: var(--muted); width: 80px; flex-shrink: 0; }
+  .history-nums { display: flex; gap: 8px; flex: 1; }
+  .history-num { background: var(--bg); border-radius: 6px; padding: 4px 10px; font-family: 'Oswald', sans-serif; font-size: 16px; color: var(--accent); border: 1px solid var(--border); flex: 1; text-align: center; }
+  .tg-cta { background: linear-gradient(135deg, #0088cc22 0%, #0088cc11 100%); border: 1px solid #0088cc55; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; cursor: pointer; text-decoration: none; }
+  .tg-icon { width: 44px; height: 44px; background: #0088cc; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .tg-text-title { font-size: 15px; font-weight: 700; color: #0088cc; letter-spacing: 1px; }
+  .tg-text-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tg-arrow { margin-left: auto; color: #0088cc; font-size: 20px; }
+  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: flex; z-index: 100; }
+  .nav-item { flex: 1; padding: 12px 4px 8px; text-align: center; cursor: pointer; }
+  .nav-icon { font-size: 22px; margin-bottom: 2px; }
+  .nav-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+  .nav-item.active .nav-label { color: var(--accent); }
+  .spacer { height: 80px; }
+  .update-info { text-align: center; font-size: 11px; color: var(--muted); padding: 8px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">🎯</div>
+    <div><div class="header-title">SHILLONG TEER</div><div class="header-sub">Result Daily</div></div>
+  </div>
+  <div class="live-badge">● LIVE</div>
+</div>
+
+<div class="date-bar">
+  <div class="date-text">Today: <span id="today-date"></span></div>
+  <div class="date-text">Result: <span>3:30 PM / 4:30 PM</span></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('result', this)">Result</div>
+  <div class="tab" onclick="switchTab('lucky', this)">Lucky</div>
+  <div class="tab" onclick="switchTab('predict', this)">Predict</div>
+  <div class="tab" onclick="switchTab('history', this)">History</div>
+</div>
+
+<div class="content">
+
+  <div class="section active" id="result">
+    <div class="today-banner"><div class="today-dot"></div><div class="today-text">TODAY'S RESULT — UPDATED DAILY</div></div>
+    <div class="result-card">
+      <div class="result-card-header"><div class="result-card-title">SHILLONG TEER</div><div class="result-card-date">12 Aug 2026</div></div>
+      <div class="result-numbers">
+        <div class="result-box"><div class="result-label">First Round</div><div class="result-number">05</div><div class="result-round">FR • 3:30 PM</div></div>
+        <div class="result-box"><div class="result-label">Second Round</div><div class="result-number">01</div><div class="result-round">SR • 4:30 PM</div></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">House & Ending</div>
+      <div class="he-grid">
+        <div class="he-box"><div class="he-label">HOUSE</div><div class="he-number">0</div></div>
+        <div class="he-box"><div class="he-label">ENDING</div><div class="he-number">5</div></div>
+      </div>
+    </div>
+    <a href="https://t.me/shilongteerresult0" class="tg-cta" target="_blank">
+      <div class="tg-icon">✈️</div><div><div class="tg-text-title">JOIN TELEGRAM</div><div class="tg-text-sub">Daily result & lucky numbers</div></div><div class="tg-arrow">›</div>
+    </a>
+    <div class="update-info">Results updated daily after 3:30 PM</div>
+  </div>
+
+  <div class="section" id="lucky">
+    <div class="section-card">
+      <div class="section-card-title">🔥 Today's Hot Numbers</div>
+      <div class="lucky-grid">
+        <div class="lucky-num hot">05</div><div class="lucky-num hot">15</div><div class="lucky-num hot">25</div><div class="lucky-num hot">35</div><div class="lucky-num hot">55</div>
+        <div class="lucky-num hot">01</div><div class="lucky-num hot">11</div><div class="lucky-num hot">21</div><div class="lucky-num hot">31</div><div class="lucky-num hot">51</div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">Common Numbers</div>
+      <div class="lucky-grid">
+        <div class="lucky-num">05</div><div class="lucky-num">01</div><div class="lucky-num">15</div><div class="lucky-num">11</div><div class="lucky-num">25</div>
+        <div class="lucky-num">21</div><div class="lucky-num">35</div><div class="lucky-num">31</div><div class="lucky-num">45</div><div class="lucky-num">41</div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">House & Ending Lucky</div>
+      <div class="he-grid">
+        <div class="he-box"><div class="he-label">LUCKY HOUSE</div><div class="he-number">0</div></div>
+        <div class="he-box"><div class="he-label">LUCKY ENDING</div><div class="he-number">5</div></div>
+      </div>
+    </div>
+    <a href="https://t.me/shilongteerresult0" class="tg-cta" target="_blank">
+      <div class="tg-icon">✈️</div><div><div class="tg-text-title">MORE LUCKY NUMBERS</div><div class="tg-text-sub">Join Telegram for daily updates</div></div><div class="tg-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="section" id="predict">
+    <div class="pred-card">
+      <div class="pred-title">🎯 13 Aug 2026 Prediction</div>
+      <div style="margin-bottom:12px; font-size:13px; color:var(--muted)">🔥 FIRST ROUND</div>
+      <div class="pred-numbers">
+        <div class="pred-num">05</div><div class="pred-num">15</div><div class="pred-num">25</div><div class="pred-num">35</div><div class="pred-num">55</div>
+      </div>
+      <div style="margin:16px 0 12px; font-size:13px; color:var(--muted)">💜 SECOND ROUND</div>
+      <div class="pred-numbers">
+        <div class="pred-num">01</div><div class="pred-num">11</div><div class="pred-num">21</div><div class="pred-num">31</div><div class="pred-num">51</div>
+      </div>
+      <div style="margin:12px 0 8px; font-size:13px; color:var(--muted)">🏠 HOUSE: 0 | 🔢 ENDING: 5</div>
+      <div class="pred-disclaimer">⚠️ Prediction only — not guaranteed</div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">🔥 Single Gutti</div>
+      <div class="he-grid">
+        <div class="he-box"><div class="he-label">FR SINGLE</div><div class="he-number" style="color:var(--accent)">05</div></div>
+        <div class="he-box"><div class="he-label">SR SINGLE</div><div class="he-number" style="color:#9b5de5">01</div></div>
+      </div>
+    </div>
+    <a href="https://t.me/shilongteerresult0" class="tg-cta" target="_blank">
+      <div class="tg-icon">✈️</div><div><div class="tg-text-title">DAILY PREDICTION</div><div class="tg-text-sub">Get predictions on Telegram</div></div><div class="tg-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="section" id="history">
+    <div class="section-card">
+      <div class="section-card-title">Previous Results</div>
+      <div class="history-row"><div class="history-date">12 Aug</div><div class="history-nums"><div class="history-num">FR: 05</div><div class="history-num">SR: 01</div></div></div>
+      <div class="history-row"><div class="history-date">11 Aug</div><div class="history-nums"><div class="history-num">FR: 52</div><div class="history-num">SR: 02</div></div></div>
+      <div class="history-row"><div class="history-date">10 Aug</div><div class="history-nums"><div class="history-num">FR: 93</div><div class="history-num">SR: 50</div></div></div>
+      <div class="history-row"><div class="history-date">8 Aug</div><div class="history-nums"><div class="history-num">FR: 72</div><div class="history-num">SR: --</div></div></div>
+      <div class="history-row"><div class="history-date">7 Aug</div><div class="history-nums"><div class="history-num">FR: 70</div><div class="history-num">SR: 24</div></div></div>
+      <div class="history-row"><div class="history-date">18 July</div><div class="history-nums"><div class="history-num">FR: 15</div><div class="history-num">SR: 81</div></div></div>
+      <div class="history-row"><div class="history-date">16 July</div><div class="history-nums"><div class="history-num">FR: 34</div><div class="history-num">SR: 24</div></div></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchNav('result', this)"><div class="nav-icon">🎯</div><div class="nav-label">Result</div></div>
+  <div class="nav-item" onclick="switchNav('lucky', this)"><div class="nav-icon">🍀</div><div class="nav-label">Lucky</div></div>
+  <div class="nav-item" onclick="switchNav('predict', this)"><div class="nav-icon">🔮</div><div class="nav-label">Predict</div></div>
+  <div class="nav-item" onclick="switchNav('history', this)"><div class="nav-icon">📊</div><div class="nav-label">History</div></div>
+</div>
+
+<script>
+  const today = new Date();
+  document.getElementById('today-date').textContent = today.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  function switchTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach((n, i) => { const ids = ['result','lucky','predict','history']; if(ids[i] === id) n.classList.add('active'); else n.classList.remove('active'); });
+  }
+  function switchNav(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach((t, i) => { const ids = ['result','lucky','predict','history']; if(ids[i] === id) t.classList.add('active'); else t.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
